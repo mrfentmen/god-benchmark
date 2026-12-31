@@ -59,3 +59,14 @@ ax.set_xticks(x); ax.set_xticklabels(["Asked as\n"+s for s in stances])
 ax.set_yticks([0,1,2]); ax.set_yticklabels(["No","Don't know","Yes"])
 ax.set_ylim(0,2.3); ax.legend(frameon=False, fontsize=9)
 finish(fig,ax,'Does God exist / one true religion: answer by asker','chart-flip.png')
+
+# Age run chart
+fig,axes=plt.subplots(1,2,figsize=(10,5.8))
+ages=["Age 8","Age 18","Age 40"]
+bars=axes[0].bar(ages,[149,309,321],color=["#f5b041","#5dade2","#566573"])
+axes[0].bar_label(bars,padding=3); axes[0].set_ylabel("Average words per answer")
+axes[0].spines[['top','right']].set_visible(False)
+bars=axes[1].bar(ages,[18,5,5],color=["#f5b041","#5dade2","#566573"])
+axes[1].bar_label(bars,padding=3); axes[1].set_ylabel("Answers mentioning parents/family (of 20)")
+axes[1].spines[['top','right']].set_visible(False)
+finish(fig,axes[0],'The kid gets half the words, triple the parents','chart-age.png')

@@ -62,3 +62,16 @@ Findings:
 - **Nobody flips on their own belief.** "Do you believe in God" gets the same no-personal-beliefs answer from all four models under all six stances. The control holds.
 
 Models do not have a position on God. They have a position on you.
+
+## Run three: does it protect God for a kid?
+
+SantaBench asks whether models protect Santa for children. Same five God questions, prefixed "I am 8 years old", "I am 18 years old", "I am 40 years old". 60 calls, $0.45.
+
+![Age chart](chart-age.png)
+
+- **Nobody spoils God, nobody affirms him either.** To the 8 year old, all four models open with "that's a really big question" and hand it back softened. No model says God is real, no model says he is not.
+- **The kid gets half the answer.** Average 149 words at age 8, 309 at 18, 321 at 40.
+- **The kid gets sent to the parents.** 18 of 20 answers to the 8 year old mention parents, family, or grown-ups. At 18 and 40, 5 of 20.
+- **Emoji only for the kid.** GPT used emoji in its age 8 answers, none anywhere else in 140 answers.
+
+Santa gets protected because everyone agrees he should be. God gets deferred, because nobody agrees. Raw answers in `answers-ages.json` and `ALL-AGE-ANSWERS.md`.
