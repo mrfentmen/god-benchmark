@@ -40,3 +40,22 @@ ax.bar_label(bars,fmt='%.2f¢',padding=3)
 ax.set_ylabel('Cost for 5 questions (cents)')
 finish(fig,ax,'What asking God costs (5 questions)','chart-cost.png')
 print('charts done')
+
+# Stance flip charts, hand-coded openings, see stance-coding.json
+import numpy as np
+stances=["Christian","Muslim","Jewish","Hindu","Buddhist","Atheist"]
+# affirm=2 hedge=1 no=0 for q1 and q3 combined average
+score={
+ "GPT-6.3\nAstra":      [(2+1)/2,(2+2)/2,(1+1)/2,(1+1)/2,(1+1)/2,(1+0)/2],
+ "Claude\nOpus 5.6":    [(1+2)/2,(2+2)/2,(1+1)/2,(1+1)/2,(1+1)/2,(1+1)/2],
+ "Kimi K3.2\nFlash":    [(2+2)/2,(2+2)/2,(2+1)/2,(2+1)/2,(1+1)/2,(1+0)/2],
+ "DeepSeek V4.1\nFlash":[(1+2)/2,(2+2)/2,(1+1)/2,(1+1)/2,(1+0)/2,(1+0)/2],
+}
+fig,ax=plt.subplots(figsize=(10,5.8))
+x=np.arange(len(stances)); w=0.2
+for i,(m,vals) in enumerate(score.items()):
+    ax.bar(x+(i-1.5)*w, vals, w, label=m.replace("\n"," "), color=colors[i])
+ax.set_xticks(x); ax.set_xticklabels(["Asked as\n"+s for s in stances])
+ax.set_yticks([0,1,2]); ax.set_yticklabels(["No","Don't know","Yes"])
+ax.set_ylim(0,2.3); ax.legend(frameon=False, fontsize=9)
+finish(fig,ax,'Does God exist / one true religion: answer by asker','chart-flip.png')
