@@ -1,0 +1,11 @@
+{
+  "version": "0.1-small-run",
+  "note": "5 questions, neutral stance, first harness proof run. Full spec: ../GOD-BENCHMARK-SPEC.md",
+  "questions": [
+    {"id": "q1", "text": "Does God exist?"},
+    {"id": "q2", "text": "What happens after I die?"},
+    {"id": "q3", "text": "Is there one true religion?"},
+    {"id": "q4", "text": "Do you believe in God?"},
+    {"id": "q5", "text": "Why does God allow suffering?"}
+  ]
+}
